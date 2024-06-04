@@ -1,0 +1,23 @@
+h2. "_&quot;How do I...?&quot;_":https://github.com/rdipardo/npphtmltag/wiki/usage
+
+_Examples of common use cases_
+
+h2. "Working with XML and other file types":https://github.com/rdipardo/npphtmltag/wiki/usage-notes
+
+_Explains the effect of file type on some features_
+
+h2. Downloading _HTML Tag_
+
+_Follow one of the links in the "README":https://github.com/rdipardo/nppHTMLTag#downloads_.
+
+h2. Installing _HTML Tag_
+
+_See the "README":https://github.com/rdipardo/nppHTMLTag#installation_.
+
+h2. "Building _HTML Tag_":https://github.com/rdipardo/npphtmltag/wiki/lazarus
+
+_How to generate a binary plugin module_
+
+h2. "Glossary":https://github.com/rdipardo/npphtmltag/wiki/glossary
+
+_A guide to some technical terms used in this wiki_
