@@ -1,0 +1,94 @@
+h2. Building _HTML Tag_
+
+h3. Installing "Lazarus":https://www.lazarus-ide.org
+
+Download the installer for 64-bit Windows from "https://sourceforge.net/projects/lazarus/files":5 (Lazarus 2.2.6 or newer is required)
+
+bq. [!Note]
+The Free Pascal compiler that comes with Lazarus is not cross-platform. To cross-compile a project, install an add-on package after installing the IDE.<br><br>
+To build 32-bit Windows binaries using a 64-bit IDE, choose the installer named like this:<br><br>
+@lazarus-x.y.z-fpc-x.y.z-cross-i386-win32-win64.exe@<br><br>
+To build 64-bit Windows binaries using a 32-bit IDE, the installer will be named like this:<br><br>
+@lazarus-x.y.z-fpc-x.y.z-cross-x86_64-win64-win32.exe@<br><br>
+Lazarus can also be installed with "Scoop":1. See the "package details":3 in the "'extras' repository":2.
+
+h3. Getting the source code
+
+Clone the source code and "submodules":https://git-scm.com/book/en/v2/Git-Tools-Submodules:
+
+bc. git clone --recursive https://bitbucket.org/rdipardo/htmltag.git
+
+If you forget the @--recursive@ option, run the following command inside the source code directory:
+
+bc. git submodule update --init --recursive
+
+bq. [!Note]
+The "GitHub mirror":https://github.com/rdipardo/nppHTMLTag is open to contributions from those with no Bitbucket account. Be aware that pull requests will be merged in the Bitbucket repo first, then pushed to GitHub.<br><br>
+If you are preparing a pull request, make sure to clone from the URL of your fork.
+
+h3. Generating DLLs
+
+bq. [!Warning]
+Skipping the steps below may result in your plugin throwing "an exception":4 when Notepad++ shuts down.
+
+# Open the Command Prompt
+# @cd@ into the source code directory
+# Run @src\Forms\suppress_ole_init.cmd@
+# Confirm that @echo %ERRORLEVEL%@ prints @0@
+
+h4. Using the IDE
+
+# Open the source code directory in File Explorer
+# Go to the @src\prj@ folder
+# Double-click the @*.lpi@ file
+# If prompted, click the *Open project* button
+# Expand the IDE's "*Run* menu":https://wiki.lazarus.freepascal.org/Main_menu#Run and click *Build*
+
+h4. At the command line
+
+bq. [!Important]
+The location of @lazbuild.exe@ must be in your @PATH@ environment variable.<br><br>
+If you installed the "Scoop package":1, your user account's @PATH@ will be configured automatically. Test your installation with the command: @%LazarusDir%\lazbuild -v@<br><br>
+If you used an installer from SourceForge, you will have to configure the @PATH@ variable yourself:<br><br>
+*Windows version 10.0.19042.x (20H2) or later*<br><br>
+&bull; Press <kbd>&#8862;</kbd> (Windows key) + <kbd>X</kbd>
+&bull; Click *System*, or type <kbd>Y</kbd>
+&bull; If you're running...<br>
+&emsp; _Windows 11_ &ndash; open the *Device specifications* tab, find *Related links*, and select *Advanced system settings*
+&emsp; _Windows 10_ &ndash; select *Advanced system settings* from the menu on the far right
+<br>
+*Older Windows versions*<br><br>
+&bull; Press <kbd>&#8862;</kbd> + <kbd>Pause/Break</kbd>
+<br>
+When the *System Properties* dialog appears:
+&bull; Click on the *Advanced* tab
+&bull; Click the *Environment Variables* button near the bottom of the dialog
+&bull; In the dialog box labelled *User variables for @%Username%@*, select *PATH* and click the *Edit* button
+&bull; If you're running...<br>
+&emsp; _Windows 8 or newer_ &ndash; in the *Edit environment variable* dialog, click the *New* button
+&emsp; _An older Windows version_ &ndash; in the *Variable value* text field, type a semicolon (@;@) after the current value
+&bull; Paste in the path to the top directory of your Lazarus installation, e.g., @C:\Program Files\lazarus\3.0@
+&bull; Click *OK*
+
+# Open the Command Prompt
+# @cd@ into the source code directory
+# Run the build script as shown (all parameters are optional):
+
+bc. build.cmd [Debug,Release] [i386,x86_64] [clean]
+...............................................
+Debug (selected by default)
+  build in debug mode; also generates a *.dbg symbols file
+Release
+  build in release mode
+i386
+  build in 32-bit processor mode
+x86_64 (selected by default)
+  build in 64-bit processor mode
+clean
+  delete all pre-compiled units before building
+
+[1]https://scoop.sh/#/apps?q=lazarus
+[2]https://github.com/ScoopInstaller/Extras
+[3]https://github.com/ScoopInstaller/Extras/blob/master/bucket/lazarus.json
+[4]https://bitbucket.org/rdipardo/htmltag/issues/4
+[5]https://sourceforge.net/projects/lazarus/files

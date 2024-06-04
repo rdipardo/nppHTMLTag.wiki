@@ -1,0 +1,16 @@
+
+* "Usage examples":usage
+** "Decoding entities in a selection":1
+** "Decoding entities as you type":2
+** "Decoding surrogate pairs":3
+** "Selecting folded sections of (X/HT)ML":4
+* "Working with XML and other file types":xml
+* "Glossary":terms
+
+[1]https://github.com/rdipardo/npphtmltag/wiki/usage#user-content-topic-1
+[2]https://github.com/rdipardo/npphtmltag/wiki/usage#user-content-subtopic-1
+[3]https://github.com/rdipardo/npphtmltag/wiki/usage#user-content-topic-utf16
+[4]https://github.com/rdipardo/npphtmltag/wiki/usage#user-content-topic-3
+[xml]https://github.com/rdipardo/npphtmltag/wiki/usage-notes
+[terms]https://github.com/rdipardo/npphtmltag/wiki/glossary
+[usage]https://github.com/rdipardo/npphtmltag/wiki/usage

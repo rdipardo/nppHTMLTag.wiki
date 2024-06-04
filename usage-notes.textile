@@ -1,0 +1,49 @@
+h2. File types other than HTML
+
+h3. The @Decode entities@ command does not decode named entities like @&copy;@ in XML files
+
+As explained in "this thread":https://fossil.2of4.net/npp_htmltag/tktview?name=623eb98079:
+
+bq. XML does not support named entities [...], so the plugin doesn't use them. To get named entities, use Notepad++'s Language menu to choose HTML.
+
+In fact, the plugin _will_ decode any of the five predefined entities recognized by the XML 1.0 "specification":https://wikipedia.org/wiki/XML#Escaping, i.e.,
+
+|_. Named entity  |_. Decoded as... |
+| @&quot;@        | @"@             |
+| @&apos;@        | @'@             |
+| @&amp;@         | @&@             |
+| @&lt;@          | @<@             |
+| @&gt;@          | @>@             |
+
+Every other special character in your XML document must be encoded as a "numeric entity":https://wikipedia.org/wiki/Numeric_character_reference for decoding to work, e.g.
+
+|_. Numeric entity (base-16 encoding) |_. . . . (base-10) |_. Decoded as... |
+| @&#x2026;@ 						  | @&#8230;@ 	      | @…@			    |
+
+bq. [!Note]
+Unicode "escape characters":2 will always be decoded, regardless of the buffer's file type.
+
+h3. Autocomplete replaces both tags in Web markup documents _only_
+
+Since 1.4.2, synchronized tag autocompletion is implemented for the following file types:
+
+* HTML
+* XML
+* PHP
+* ASP
+* JSP
+
+Select @Plugins > HTML Tag > About@ and check that your plugin's version is at least 1.4.2.
+Make sure the active buffer is one of the file types listed above, and that tags have been selected by the @Select matching tags@ command.
+
+_Example_
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/wiki/rdipardo/npphtmltag/img/autocomplete-matching-tags.gif">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/rdipardo/npphtmltag/img/dark/autocomplete-matching-tags.gif">
+  <img width="648" alt="htmltag-autocomplete-matching-tags" src="https://raw.githubusercontent.com/wiki/rdipardo/npphtmltag/img/autocomplete-matching-tags.gif">
+</picture>
+
+[1]https://github.com/rdipardo/npphtmltag/wiki/glossary#user-content-entity
+[2]https://github.com/rdipardo/npphtmltag/wiki/glossary#user-content-esc
+[3]https://github.com/rdipardo/npphtmltag/wiki/glossary#user-content-caret

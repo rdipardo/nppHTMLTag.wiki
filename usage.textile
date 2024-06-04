@@ -1,0 +1,131 @@
+h2. _How do I..._
+
+h3(#topic-1). Insert special characters?
+
+h4. Entities
+
+# Select the text of an "entity":1
+# @Plugins > HTML Tag > Decode entities@
+
+h4. Unicode
+
+# Select the text of a Unicode "escape character":2
+# @Plugins > HTML Tag > Decode JS@
+
+_Example_
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/wiki/rdipardo/npphtmltag/img/decode-selection.gif">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/rdipardo/npphtmltag/img/dark/decode-selection.gif">
+  <img width="648" alt="htmltag-decode-selections" src="https://raw.githubusercontent.com/wiki/rdipardo/npphtmltag/img/decode-selection.gif">
+</picture>
+
+h4(#subtopic-1). Version 1.4.0 and later
+
+bq. [!Tip]
+Commands triggered by keyboard shortcut will _always_ decode as you type; you do not need to activate automatic decoding. Just position the "caret":3 after the target text and execute one of the commands mentioned below.
+
+h5. Entities
+
+# Select @Automatically decode entities@ from @Plugins > HTML Tag@
+# Type an "entity":1
+# Either:
+## Press <kbd>SPACE</kbd> or <kbd>ENTER</kbd>, or,
+## Press the shortcut for the @Decode entities@ command
+
+_Example_
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/wiki/rdipardo/npphtmltag/img/auto-decode-entities.gif">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/rdipardo/npphtmltag/img/dark/auto-decode-entities.gif">
+  <img width="648" alt="htmltag-decode-entities-as-you-type" src="https://raw.githubusercontent.com/wiki/rdipardo/npphtmltag/img/auto-decode-entities.gif">
+</picture>
+
+h5. Unicode
+
+# Select @Automatically decode Unicode characters@ from @Plugins > HTML Tag@
+# Type a Unicode "escape character":2
+# Either:
+## Press <kbd>SPACE</kbd> or <kbd>ENTER</kbd>, or,
+## Press the shortcut for the @Decode JS@ command
+
+_Example_
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/wiki/rdipardo/npphtmltag/img/auto-decode-unic.gif">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/rdipardo/npphtmltag/img/dark/auto-decode-unic.gif">
+  <img width="648" alt="htmltag-decode-unicode-as-you-type" src="https://raw.githubusercontent.com/wiki/rdipardo/npphtmltag/img/auto-decode-unic.gif">
+</picture>
+
+h4(#subtopic-2). Version 1.4.2 and later
+
+h5. Unicode _only_
+
+# Select @Plugins > HTML Tag > About@ and click "Configure" below the heading that shows the current Unicode character format
+# Modify the escape character prefix
+# Select or type a Unicode "escape character":2 in the format you specified
+
+_Example_
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/wiki/rdipardo/npphtmltag/img/auto-decode-unic-custom-prefix.gif">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/rdipardo/npphtmltag/img/dark/auto-decode-unic-custom-prefix.gif">
+  <img width="648" alt="htmltag-decode-custom-format-unicode" src="https://raw.githubusercontent.com/wiki/rdipardo/npphtmltag/img/auto-decode-unic-custom-prefix.gif">
+</picture>
+
+bq. [!Warning]
+Avoid repeating characters in the prefix, e.g., @$$0000@; input may not be decoded as you type.
+
+h3(#topic-utf16). Decode characters with code points between @U+010000@ and @U+10FFFF@?
+
+_HTML Tag_ represents Unicode text in "UTF-16":https://tonsky.me/blog/unicode/#is-utf-16-still-alive encoding. This is the same encoding traditionally used by the Windows operating system, and hence by Notepad++.
+
+A single code point in a UTF-16 string can have a maximum value of 0xFFFF, or 16 consecutive 1 bits. Code points above 0xFFFF can still be represented, using two code points that, taken together, form a "surrogate pair":https://wikipedia.org/wiki/UTF-16#Code_points_from_U+010000_to_U+10FFFF.
+
+As an example:
+
+* Make sure _HTML Tag_ is at least version 1.4
+* Paste this emoji into a new buffer: 🍪 (@U+1F36A@)
+* Select the emoji and run the @Encode JS@ command; the cookie will be broken into the escape characters @\uD83C\uDF6A@
+* Select all the text, run the @Decode JS@ command, and confirm that the cookie appears again
+
+To decode any Unicode character between @U+010000@ and @U+10FFFF@, you will need to:
+
+# Find the "high" and "low" surrogate for the character. You can use an "online tool":https://www.russellcottrell.com/greek/utilities/SurrogatePairCalculator.htm, or implement an "algorithm":https://stackoverflow.com/a/8868576 in the programming language of your choice
+# Type or paste the high surrogate, followed by the low surrogate, both in your preferred "escape character format":#subtopic-2
+# Run the @Decode JS@ command after selecting the pair, or after placing the "caret":3 beside them
+
+h3(#topic-2). Copy/Cut/Replace sections of (X/HT)ML?
+
+# Select:
+## the entire element (tags and child elements): @Plugins > HTML Tag > Select tag and contents@, or,
+## _only_ the child elements: @Plugins > HTML Tag > Select tag contents only@
+# Copy/Cut the selection
+
+_Example_
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/wiki/rdipardo/npphtmltag/img/xml-sel.gif">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/rdipardo/npphtmltag/img/dark/xml-sel.gif">
+  <img width="648" alt="htmltag-replace-xml-section" src="https://raw.githubusercontent.com/wiki/rdipardo/npphtmltag/img/xml-sel.gif">
+</picture>
+
+h3(#topic-3). Copy/Cut/Replace _*folded*_ sections of (X/HT)ML?
+
+Exactly as above.
+
+_Example_
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/wiki/rdipardo/npphtmltag/img/xml-folded-sel.gif">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/rdipardo/npphtmltag/img/dark/xml-folded-sel.gif">
+  <img width="648" alt="htmltag-replace-a-folded-xml-section" src="https://raw.githubusercontent.com/wiki/rdipardo/npphtmltag/img/xml-folded-sel.gif">
+</picture>
+
+bq. [!Note]
+Since plugin version 1.4.1, folded sections will also be expanded by any of the @...tag@ commands.
+In older versions, the selection range is the same, but remains folded.
+
+[1]https://github.com/rdipardo/npphtmltag/wiki/glossary#user-content-entity
+[2]https://github.com/rdipardo/npphtmltag/wiki/glossary#user-content-esc
+[3]https://github.com/rdipardo/npphtmltag/wiki/glossary#user-content-caret

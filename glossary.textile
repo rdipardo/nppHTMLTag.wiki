@@ -1,0 +1,15 @@
+h2. Terms used in this wiki
+
+- %(#entity)entity% := A case-sensitive sequence of ASCII letters, digits, or both, representing a special character in (X/HT)ML.
+Examples: @&AMP;@, @&amp;@, @&#8304;@ ,@&#x2070;@<br><br>
+Since version 1.4.0, _HTML Tag_ can decode most the entities in the "HTML Living Standard":https://html.spec.whatwg.org/#named-character-references (sometimes called "HTML 5").
+
+- %(#esc)(Unicode)% escape character := A case-[_*in*_]sensitive sequence of hexadecimal digits, prefixed by one or more ASCII letters, representing a Unicode character.
+Examples: @\u2026@, @U+2014@<br><br>
+By default, _HTML Tag_ decodes escape characters in the format @\u0000@. Since version "1.4.2":1, the @\u@ prefix can be customized by the user.
+
+- %(#caret)caret% := The visual indicator of the text insertion point in the editing window.<br><br>
+Usually a vertical bar (@|@) when "insert" mode is active (see @INS@ in the lower right-hand corner of the status bar), e.g.,<br><br>
+!https://raw.githubusercontent.com/wiki/rdipardo/npphtmltag/img/caret.png(npp-caret-illustration)!
+
+[1]https://github.com/rdipardo/npphtmltag/wiki/usage#user-content-subtopic-2
