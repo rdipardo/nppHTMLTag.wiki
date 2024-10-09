@@ -31,8 +31,7 @@ Run:
 
 bc. python3 -m pip install cmake
 
-bq.
-If you installed python with "Scoop":1, your user account's @PATH@ will be configured automatically. Test your installation with the command: @python3 --version@<br><br>
+bq. If you installed python with "Scoop":1, your user account's @PATH@ will be configured automatically. Test your installation with the command: @python3 --version@<br><br>
 If python is not in your @PATH@ variable, configure it as shown below.<br><br>
 *Windows version 10.0.19042.x (20H2) or later*<br><br>
 &bull; Press <kbd>&#8862;</kbd> (Windows key) + <kbd>X</kbd>
