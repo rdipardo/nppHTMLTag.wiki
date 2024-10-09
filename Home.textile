@@ -14,7 +14,7 @@ h2. Installing _HTML Tag_
 
 _See the "README":https://github.com/rdipardo/nppHTMLTag#installation_.
 
-h2. "Building _HTML Tag_":https://github.com/rdipardo/npphtmltag/wiki/lazarus
+h2. "Building _HTML Tag_":https://github.com/rdipardo/npphtmltag/wiki/build
 
 _How to generate a binary plugin module_
 

@@ -7,7 +7,7 @@ h4. Entities
 # Select the text of an "entity":1
 # @Plugins > HTML Tag > Decode entities@
 
-h4. Unicode
+h4(#topic-1-unicode). Unicode
 
 # Select the text of a Unicode "escape character":2
 # @Plugins > HTML Tag > Decode JS@
@@ -41,7 +41,7 @@ _Example_
   <img width="648" alt="htmltag-decode-entities-as-you-type" src="https://raw.githubusercontent.com/wiki/rdipardo/npphtmltag/img/auto-decode-entities.gif">
 </picture>
 
-h5. Unicode
+h5(#topic-1-unicode-auto). Unicode
 
 # Select @Automatically decode Unicode characters@ from @Plugins > HTML Tag@
 # Type a Unicode "escape character":2
@@ -78,6 +78,13 @@ Avoid repeating characters in the prefix, e.g., @$$0000@; input may not be decod
 
 h3(#topic-utf16). Decode characters with code points between @U+010000@ and @U+10FFFF@?
 
+h4(#topic-utf16-v150). Version 1.5.0 and later
+
+Exactly as above; see "here":#user-content-topic-1-unicode and "here":#user-content-topic-1-unicode-auto.
+
+<details>
+<summary>Older versions (<em>Html Tag</em>&lt;= 1.4.4)</summary>
+
 _HTML Tag_ represents Unicode text in "UTF-16":https://tonsky.me/blog/unicode/#is-utf-16-still-alive encoding. This is the same encoding traditionally used by the Windows operating system, and hence by Notepad++.
 
 A single code point in a UTF-16 string can have a maximum value of 0xFFFF, or 16 consecutive 1 bits. Code points above 0xFFFF can still be represented, using two code points that, taken together, form a "surrogate pair":https://wikipedia.org/wiki/UTF-16#Code_points_from_U+010000_to_U+10FFFF.
@@ -94,6 +101,8 @@ To decode any Unicode character between @U+010000@ and @U+10FFFF@, you will need
 # Find the "high" and "low" surrogate for the character. You can use an "online tool":https://www.russellcottrell.com/greek/utilities/SurrogatePairCalculator.htm, or implement an "algorithm":https://stackoverflow.com/a/8868576 in the programming language of your choice
 # Type or paste the high surrogate, followed by the low surrogate, both in your preferred "escape character format":#subtopic-2
 # Run the @Decode JS@ command after selecting the pair, or after placing the "caret":3 beside them
+
+</details>
 
 h3(#topic-2). Copy/Cut/Replace sections of (X/HT)ML?
 

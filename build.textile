@@ -1,0 +1,84 @@
+h2. Building _HTML Tag_
+
+h3. Installing the Visual Studio C++ workload
+
+Download and install "Visual Studio Community Edition":https://visualstudio.microsoft.com/vs/community or the "Visual Studio Build Tools":https://visualstudio.microsoft.com/downloads/#build-tools-for-visual-studio-2022
+
+Find the "Visual Studio Installer":https://learn.microsoft.com/visualstudio/install/modify-visual-studio#launch-the-installer-to-modify-your-installation in the start menu and launch it.
+
+Select the "Desktop Development with C++":https://learn.microsoft.com/cpp/build/vscpp-step-0-installation workload.
+
+Click the *Individual components* tab. Find and select the ARM64 development files and the Windows XP toolset:
+
+!https://raw.githubusercontent.com/wiki/rdipardo/npphtmltag/img/vs-installer.png(adding-components-in-vs-installer)!
+
+h3. Getting the source code
+
+Clone the repository:
+
+bc. git clone https://bitbucket.org/rdipardo/htmltag.git
+
+bq. [!Note]
+The "GitHub mirror":https://github.com/rdipardo/nppHTMLTag is open to contributions from those with no Bitbucket account. Be aware that pull requests will be merged in the Bitbucket repo first, then pushed to GitHub.<br><br>
+If you are preparing a pull request, make sure to clone from the URL of your fork.
+
+h3. Installing CMake
+
+bq. [!Important]
+The location of @python3.exee@ must be in your @PATH@ environment variable.
+
+Run:
+
+bc. python3 -m pip install cmake
+
+bq.
+If you installed python with "Scoop":1, your user account's @PATH@ will be configured automatically. Test your installation with the command: @python3 --version@<br><br>
+If python is not in your @PATH@ variable, configure it as shown below.<br><br>
+*Windows version 10.0.19042.x (20H2) or later*<br><br>
+&bull; Press <kbd>&#8862;</kbd> (Windows key) + <kbd>X</kbd>
+&bull; Click *System*, or type <kbd>Y</kbd>
+&bull; If you're running...<br>
+&emsp; _Windows 11_ &ndash; open the *Device specifications* tab, find *Related links*, and select *Advanced system settings*
+&emsp; _Windows 10_ &ndash; select *Advanced system settings* from the menu on the far right
+<br>
+*Older Windows versions*<br><br>
+&bull; Press <kbd>&#8862;</kbd> + <kbd>Pause/Break</kbd>
+<br>
+When the *System Properties* dialog appears:
+&bull; Click on the *Advanced* tab
+&bull; Click the *Environment Variables* button near the bottom of the dialog
+&bull; In the dialog box labelled *User variables for @%Username%@*, select *PATH* and click the *Edit* button
+&bull; If you're running...<br>
+&emsp; _Windows 8 or newer_ &ndash; in the *Edit environment variable* dialog, click the *New* button
+&emsp; _An older Windows version_ &ndash; in the *Variable value* text field, type a semicolon (@;@) after the current value
+&bull; Paste in the directory containing @python.exe@, e.g., @C:\Program Files\Python@
+&bull; Click *OK*
+
+h3. Generating DLLs
+
+# Open the "Visual Studio Developer Command Prompt":https://learn.microsoft.com/en-us/visualstudio/ide/reference/command-prompt-powershell
+# @cd@ into the source code directory
+# Run the build script as shown (all parameters are optional):
+
+bc. build.cmd [Debug,Release,MinSizeRel,RelWithDebInfo] [x86,x64,ARM64] [clean] [nmake,clang]
+.........................................................................................
+Debug
+  set CMAKE_BUILD_TYPE to Debug (selected by default)
+Release, MinSizeRel, RelWithDebInfo
+  set CMAKE_BUILD_TYPE to Release, MinSizeRel or RelWithDebInfo
+x86
+  build in 32-bit Intel processor mode
+x86_64
+  build in 64-bit Intel processor mode (selected by default)
+ARM64
+  build in 64-bit ARM processor mode
+clean
+  delete all CMake caches before building
+nmake
+  build with NMake (sets CMAKE_GENERATOR to "NMake Makefiles")
+clang
+  use the C++ Clang tools for Windows, if installed (*)
+---
+ (*) https://learn.microsoft.com/cpp/build/clang-support-msbuild
+
+[1]https://scoop.sh/#/apps?q=python
