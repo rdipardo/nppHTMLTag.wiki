@@ -8,9 +8,14 @@ Find the "Visual Studio Installer":https://learn.microsoft.com/visualstudio/inst
 
 Select the "Desktop Development with C++":https://learn.microsoft.com/cpp/build/vscpp-step-0-installation workload.
 
-Click the *Individual components* tab. Find and select the ARM64 development files and the Windows XP toolset:
+Click the *Individual components* tab. Find and select the ARM64 development files:
 
-!https://raw.githubusercontent.com/wiki/rdipardo/npphtmltag/img/vs-installer.png(adding-components-in-vs-installer)!
+!https://raw.githubusercontent.com/wiki/rdipardo/npphtmltag/img/vs-installer-cpp-arm64.png(adding-cpp-arm64-component-in-vs-installer)!
+<br>
+
+Then find and select the Windows XP toolset:
+
+!https://raw.githubusercontent.com/wiki/rdipardo/npphtmltag/img/vs-installer-xp_v141-tools.png(adding-xp-tools-component-in-vs-installer)!
 
 h3. Getting the source code
 
@@ -25,7 +30,7 @@ If you are preparing a pull request, make sure to clone from the URL of your for
 h3. Installing CMake
 
 bq. [!Important]
-The location of @python3.exee@ must be in your @PATH@ environment variable.
+The location of @python3.exe@ must be in your @PATH@ environment variable.
 
 Run:
 

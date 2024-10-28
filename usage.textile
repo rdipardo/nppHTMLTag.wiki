@@ -83,7 +83,7 @@ h4(#topic-utf16-v150). Version 1.5.0 and later
 Exactly as above; see "here":#user-content-topic-1-unicode and "here":#user-content-topic-1-unicode-auto.
 
 <details>
-<summary>Older versions (<em>Html Tag</em>&lt;= 1.4.4)</summary><br><br>
+<summary>Older versions (<em>Html Tag</em> &lt;= 1.4.4)</summary><br>
 
 _HTML Tag_ represents Unicode text in "UTF-16":https://tonsky.me/blog/unicode/#is-utf-16-still-alive encoding. This is the same encoding traditionally used by the Windows operating system, and hence by Notepad++.
 
