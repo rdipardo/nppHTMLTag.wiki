@@ -23,9 +23,9 @@ _Example_
 h4(#subtopic-1). Version 1.4.0 and later
 
 bq. [!Tip]
-Commands triggered by keyboard shortcut will _always_ decode as you type; you do not need to activate automatic decoding. Just position the "caret":3 after the target text and execute one of the commands mentioned below.
+Commands triggered by keyboard shortcut will _always_ decode as you type; you do not need to activate automatic decoding. Just position the "caret":4 after the target text and execute one of the commands mentioned below.
 
-h5. Entities
+h5(#topic-1-entities-auto). Entities
 
 # Select @Automatically decode entities@ from @Plugins > HTML Tag@
 # Type an "entity":1
@@ -71,16 +71,25 @@ _Example_
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/wiki/rdipardo/npphtmltag/img/auto-decode-unic-custom-prefix.gif">
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/rdipardo/npphtmltag/img/dark/auto-decode-unic-custom-prefix.gif">
   <img width="648" alt="htmltag-decode-custom-format-unicode" src="https://raw.githubusercontent.com/wiki/rdipardo/npphtmltag/img/auto-decode-unic-custom-prefix.gif">
-</picture>
+</picture><br><br>
 
-bq. [!Warning]
-Avoid repeating characters in the prefix, e.g., @$$0000@; input may not be decoded as you type.
+bq. [!Note]
+The prefix will be converted to a regular expression pattern before searching the document. Each of the following characters will be "escaped":3 by the plugin, so you can enter them _literally_ (with no preceding @\@): @.@, @*@, @+@, @?@, @^@, @$@, @{@, @}@, @(@, @)@, @[@, @]@, @|@.
 
-h3(#topic-utf16). Decode characters with code points between @U+010000@ and @U+10FFFF@?
+bq. [!Important]
+There is one exception to the above. To use a _single_ backlash as prefix (i.e., @\0000@), you need to "escape":3 the prefix character like this: @\\@, i.e., enter @\@ twice.
+
+h3(#topic-mb4). _Encode and decode_ entities or Unicode characters with code points between @U+010000@ and @U+10FFFF@?
+
+h4(#topic-mb4-v151). Version 1.5.1 and later
+
+Exactly as above; see "here":#user-content-topic-1 , "here":#user-content-topic-1-unicode, "here":#user-content-topic-1-entities-auto and "here":#user-content-topic-1-unicode-auto.
+
+h3(#topic-utf16). Decode _Unicode_ characters with code points between @U+010000@ and @U+10FFFF@?
 
 h4(#topic-utf16-v150). Version 1.5.0 and later
 
-Exactly as above; see "here":#user-content-topic-1-unicode and "here":#user-content-topic-1-unicode-auto.
+As above; see "here":#user-content-topic-1-unicode and "here":#user-content-topic-1-unicode-auto.
 
 <details>
 <summary>Older versions (<em>Html Tag</em> &lt;= 1.4.4)</summary><br>
@@ -100,7 +109,7 @@ To decode any Unicode character between @U+010000@ and @U+10FFFF@, you will need
 
 # Find the "high" and "low" surrogate for the character. You can use an "online tool":https://www.russellcottrell.com/greek/utilities/SurrogatePairCalculator.htm, or implement an "algorithm":https://stackoverflow.com/a/8868576 in the programming language of your choice
 # Type or paste the high surrogate, followed by the low surrogate, both in your preferred "escape character format":#subtopic-2
-# Run the @Decode JS@ command after selecting the pair, or after placing the "caret":3 beside them
+# Run the @Decode JS@ command after selecting the pair, or after placing the "caret":4 beside them
 
 </details>
 
@@ -129,7 +138,7 @@ _Example_
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/wiki/rdipardo/npphtmltag/img/xml-folded-sel.gif">
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/rdipardo/npphtmltag/img/dark/xml-folded-sel.gif">
   <img width="648" alt="htmltag-replace-a-folded-xml-section" src="https://raw.githubusercontent.com/wiki/rdipardo/npphtmltag/img/xml-folded-sel.gif">
-</picture>
+</picture><br><br>
 
 bq. [!Note]
 Since plugin version 1.4.1, folded sections will also be expanded by any of the @...tag@ commands.
@@ -137,4 +146,5 @@ In older versions, the selection range is the same, but remains folded.
 
 [1]https://github.com/rdipardo/npphtmltag/wiki/glossary#user-content-entity
 [2]https://github.com/rdipardo/npphtmltag/wiki/glossary#user-content-esc
-[3]https://github.com/rdipardo/npphtmltag/wiki/glossary#user-content-caret
+[3]https://github.com/rdipardo/npphtmltag/wiki/glossary#user-content-esc-chars
+[4]https://github.com/rdipardo/npphtmltag/wiki/glossary#user-content-caret

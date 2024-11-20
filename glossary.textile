@@ -8,6 +8,8 @@ Since version 1.4.0, _HTML Tag_ can decode most the entities in the "HTML Living
 Examples: @\u2026@, @U+2014@<br><br>
 By default, _HTML Tag_ decodes escape characters in the format @\u0000@. Since version "1.4.2":1, the @\u@ prefix can be customized by the user.
 
+- %(#esc-chars)character escaping% := In the context of regular expressions, "escaping" or "quoting" is a special syntax to indicate that a character represents <em>itself</em>, usually by prefixing the character with a backslash (@\@). See also "https://wikipedia.org/wiki/Escape_character#Programming_and_data_formats":https://wikipedia.org/wiki/Escape_character#Programming_and_data_formats
+
 - %(#caret)caret% := The visual indicator of the text insertion point in the editing window.<br><br>
 Usually a vertical bar (@|@) when "insert" mode is active (see @INS@ in the lower right-hand corner of the status bar), e.g.,<br><br>
 !https://raw.githubusercontent.com/wiki/rdipardo/npphtmltag/img/caret.png(npp-caret-illustration)!
