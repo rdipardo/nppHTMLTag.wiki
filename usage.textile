@@ -79,17 +79,56 @@ The prefix will be converted to a regular expression pattern before searching th
 bq. [!Important]
 There is one exception to the above. To use a _single_ backlash as prefix (i.e., @\0000@), you need to "escape":3 the prefix character like this: @\\@, i.e., enter @\@ twice.
 
-h3(#topic-mb4). _Encode and decode_ entities or Unicode characters with code points between @U+010000@ and @U+10FFFF@?
+h3(#topic-emoji). Decode GitHub emoji?
+
+h4. Version 1.5.4 and later
+
+h5. Option #1
+
+# Select the text of the emoji name between @:...:@
+# @Plugins > HTML Tag > Decode entities@
+
+_Example_
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/wiki/rdipardo/npphtmltag/img/decode-emoji-selection.gif">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/rdipardo/npphtmltag/img/dark/decode-emoji-selection.gif">
+  <img width="648" alt="decode-emoji-selection" src="https://raw.githubusercontent.com/wiki/rdipardo/npphtmltag/img/decode-emoji-selection.gif">
+</picture>
+
+h5. Option #2
+
+# Select @Automatically decode entities@ from @Plugins > HTML Tag@
+# Type an emoji name, e.g, @:heart:@
+# Either:
+## Press <kbd>SPACE</kbd> or <kbd>ENTER</kbd>, or,
+## Press the shortcut for the @Decode entities@ command
+
+_Example_
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/wiki/rdipardo/npphtmltag/img/auto-decode-emoji.gif">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/rdipardo/npphtmltag/img/dark/auto-decode-emoji.gif">
+  <img width="648" alt="auto-decode-emoji" src="https://raw.githubusercontent.com/wiki/rdipardo/npphtmltag/img/auto-decode-emoji.gif">
+</picture>
+
+bq. [!Note]
+After decoding, the @Encode entities@ command will transform emoji into numeric "entities":1. Converting emoji into named entities is currently not implemented.
+
+h3(#topic-utf16). _Encode and decode_ entities or Unicode characters with code points between @U+010000@ and @U+10FFFF@?
 
 h4(#topic-mb4-v151). Version 1.5.1 and later
 
 Exactly as above; see "here":#user-content-topic-1 , "here":#user-content-topic-1-unicode, "here":#user-content-topic-1-entities-auto and "here":#user-content-topic-1-unicode-auto.
 
-h3(#topic-utf16). Decode _Unicode_ characters with code points between @U+010000@ and @U+10FFFF@?
+h4(#topic-mb4-v150). Version 1.5.0
 
-h4(#topic-utf16-v150). Version 1.5.0 and later
+h5. Unicode _only_
 
 As above; see "here":#user-content-topic-1-unicode and "here":#user-content-topic-1-unicode-auto.
+
+bq. [!Note]
+This version can _decode_ Unicode scalars between @U+010000@ and @U+10FFFF@, but literal Unicode characters are still _encoded_ as surrogate pairs (see below).
 
 <details>
 <summary>Older versions (<em>Html Tag</em> &lt;= 1.4.4)</summary><br>
