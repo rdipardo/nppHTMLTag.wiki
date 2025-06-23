@@ -110,7 +110,7 @@ _Example_
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/wiki/rdipardo/npphtmltag/img/auto-decode-emoji.gif">
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/rdipardo/npphtmltag/img/dark/auto-decode-emoji.gif">
   <img width="648" alt="auto-decode-emoji" src="https://raw.githubusercontent.com/wiki/rdipardo/npphtmltag/img/auto-decode-emoji.gif">
-</picture>
+</picture><br><br>
 
 bq. [!Note]
 After decoding, the @Encode entities@ command will transform emoji into numeric "entities":1. Converting emoji into named entities is currently not implemented.

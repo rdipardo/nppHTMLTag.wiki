@@ -10,7 +10,11 @@ Select the "Desktop Development with C++":https://learn.microsoft.com/cpp/build/
 
 Click the *Individual components* tab. Find and select the ARM64 development files:
 
-!https://raw.githubusercontent.com/wiki/rdipardo/npphtmltag/img/vs-installer-cpp-arm64.png(adding-cpp-arm64-component-in-vs-installer)!
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/wiki/rdipardo/npphtmltag/img/vs-installer-cpp-arm64.png">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/rdipardo/npphtmltag/img/dark/vs-installer-cpp-arm64.png">
+  <img alt="vs-installer-cpp-arm64" src="https://raw.githubusercontent.com/wiki/rdipardo/npphtmltag/img/vs-installer-cpp-arm64.png">
+</picture>
 <br>
 
 h3. Getting the source code
