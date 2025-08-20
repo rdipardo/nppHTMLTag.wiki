@@ -2,7 +2,7 @@ h2. Terms used in this wiki
 
 - %(#entity)entity% := A case-sensitive sequence of ASCII letters, digits, or both, representing a special character in (X/HT)ML.
 Examples: @&AMP;@, @&amp;@, @&#8304;@ ,@&#x2070;@<br><br>
-Since version 1.4.0, _HTML Tag_ can decode most the entities in the "HTML Living Standard":https://html.spec.whatwg.org/#named-character-references (sometimes called "HTML 5").
+Since version 1.4.0, _HTML Tag_ can decode most of the entities in the "HTML Living Standard":https://html.spec.whatwg.org/#named-character-references (sometimes called "HTML 5").
 
 - %(#esc)(Unicode)% escape character := A case-[_*in*_]sensitive sequence of hexadecimal digits, prefixed by one or more ASCII letters, representing a Unicode character.
 Examples: @\u2026@, @U+2014@<br><br>
