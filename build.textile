@@ -21,10 +21,9 @@ h3. Getting the source code
 
 Clone the repository:
 
-bc. git clone https://bitbucket.org/rdipardo/htmltag.git
+bc. git clone https://github.com/rdipardo/nppHTMLTag.git
 
 bq. [!Note]
-The "GitHub mirror":https://github.com/rdipardo/nppHTMLTag is open to contributions from those with no Bitbucket account. Be aware that pull requests will be merged in the Bitbucket repo first, then pushed to GitHub.<br><br>
 If you are preparing a pull request, make sure to clone from the URL of your fork.
 
 h3. Installing CMake
