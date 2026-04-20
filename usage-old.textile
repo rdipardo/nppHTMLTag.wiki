@@ -1,0 +1,29 @@
+h2. _"How do I..."_
+
+h3. _...(de/e)ncode entities or Unicode characters with code points between @U+010000@ and @U+10FFFF@?_
+
+h4. _Html Tag_ 1.5.0 (Unicode _only_)
+
+bq. [!Note]
+This version can _decode_ Unicode scalars between @U+010000@ and @U+10FFFF@, but literal Unicode characters are still _encoded_ as surrogate pairs (see below).
+
+Decoding works the same as any other Unicode character; see "here":https://github.com/rdipardo/npphtmltag/wiki/usage#user-content-topic-1-unicode and "here":https://github.com/rdipardo/npphtmltag/wiki/usage#user-content-topic-1-unicode-auto.
+
+h4. _Html Tag_ &lt;= 1.4.4
+
+Previous versions of _HTML Tag_ represent Unicode text in "UTF-16":https://tonsky.me/blog/unicode/#is-utf-16-still-alive encoding. This is the same encoding traditionally used by the Windows operating system, and hence by Notepad++.
+
+A single code point in a UTF-16 string can have a maximum value of 0xFFFF, or 16 consecutive 1 bits. Code points above 0xFFFF can still be represented, using two code points that, taken together, form a "surrogate pair":https://wikipedia.org/wiki/UTF-16#Code_points_from_U+010000_to_U+10FFFF.
+
+As an example:
+
+* Make sure _HTML Tag_ is at least version 1.4
+* Paste this emoji into a new buffer: &#x01F36A; (@U+1F36A@)
+* Select the emoji and run the @Encode JS@ command; the cookie will be broken into the escape characters @\uD83C\uDF6A@
+* Select all the text, run the @Decode JS@ command, and confirm that the cookie appears again
+
+To decode any Unicode character between @U+010000@ and @U+10FFFF@, you will need to:
+
+# Find the "high" and "low" surrogate for the character. You can use an "online tool":https://www.russellcottrell.com/greek/utilities/SurrogatePairCalculator.htm, or implement an "algorithm":https://stackoverflow.com/a/8868576 in the programming language of your choice
+# Type or paste the high surrogate, followed by the low surrogate, both in your preferred "escape character format":#subtopic-2
+# Run the @Decode JS@ command after selecting the pair, or after placing the "caret":4 beside them

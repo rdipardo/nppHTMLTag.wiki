@@ -1,13 +1,15 @@
 h2. _How do I..._
 
-h3(#topic-1). Insert special characters?
+h3(#topic-1). _...insert special characters?_
 
-h4. Entities
+h4. Option #1
+
+h5. Entities
 
 # Select the text of an "entity":1
 # @Plugins > HTML Tag > Decode entities@
 
-h4(#topic-1-unicode). Unicode
+h5(#topic-1-unicode). Unicode
 
 # Select the text of a Unicode "escape character":2
 # @Plugins > HTML Tag > Decode JS@
@@ -20,7 +22,7 @@ _Example_
   <img width="648" alt="htmltag-decode-selections" src="https://raw.githubusercontent.com/wiki/rdipardo/npphtmltag/img/decode-selection.gif">
 </picture>
 
-h4(#subtopic-1). Version 1.4.0 and later
+h4(#subtopic-1). Option #2
 
 bq. [!Tip]
 Commands triggered by keyboard shortcut will _always_ decode as you type; you do not need to activate automatic decoding. Just position the "caret":4 after the target text and execute one of the commands mentioned below.
@@ -57,9 +59,7 @@ _Example_
   <img width="648" alt="htmltag-decode-unicode-as-you-type" src="https://raw.githubusercontent.com/wiki/rdipardo/npphtmltag/img/auto-decode-unic.gif">
 </picture>
 
-h4(#subtopic-2). Version 1.4.2 and later
-
-h5. Unicode _only_
+h3(#subtopic-2). _...change the Unicode escape character format? (v1.4.2 and later)_
 
 # Select @Plugins > HTML Tag > About@ and click "Configure" below the heading that shows the current Unicode character format
 # Modify the escape character prefix
@@ -79,11 +79,9 @@ The prefix will be converted to a regular expression pattern before searching th
 bq. [!Important]
 There is one exception to the above. To use a _single_ backlash as prefix (i.e., @\0000@), you need to "escape":3 the prefix character like this: @\\@, i.e., enter @\@ twice.
 
-h3(#topic-emoji). Decode GitHub emoji?
+h3(#topic-emoji). _...decode (GitHub) emoji "shortcodes":https://emojipedia.org/shortcodes/? (v1.5.4 and later)_
 
-h4. Version 1.5.4 and later
-
-h5. Option #1
+h4. Option #1
 
 # Select the text of the emoji name between @:...:@
 # @Plugins > HTML Tag > Decode entities@
@@ -96,7 +94,7 @@ _Example_
   <img width="648" alt="decode-emoji-selection" src="https://raw.githubusercontent.com/wiki/rdipardo/npphtmltag/img/decode-emoji-selection.gif">
 </picture>
 
-h5. Option #2
+h4. Option #2
 
 # Select @Automatically decode entities@ from @Plugins > HTML Tag@
 # Type an emoji name, e.g, @:heart:@
@@ -115,44 +113,15 @@ _Example_
 bq. [!Note]
 After decoding, the @Encode entities@ command will transform emoji into numeric "entities":1. Converting emoji into named entities is currently not implemented.
 
-h3(#topic-utf16). _Encode and decode_ entities or Unicode characters with code points between @U+010000@ and @U+10FFFF@?
-
-h4(#topic-mb4-v151). Version 1.5.1 and later
+h3(#topic-utf16). _...encode *and* decode entities or Unicode characters with code points between @U+010000@ and @U+10FFFF@?_
 
 Exactly as above; see "here":#user-content-topic-1 , "here":#user-content-topic-1-unicode, "here":#user-content-topic-1-entities-auto and "here":#user-content-topic-1-unicode-auto.
 
-h4(#topic-mb4-v150). Version 1.5.0
+bq. [!Important]
+Make sure you have _HTML Tag_ version 1.5.1 or later installed. See the "archived instructions":https://github.com/rdipardo/npphtmltag/wiki/usage-old for older plugin versions. 
 
-h5. Unicode _only_
 
-As above; see "here":#user-content-topic-1-unicode and "here":#user-content-topic-1-unicode-auto.
-
-bq. [!Note]
-This version can _decode_ Unicode scalars between @U+010000@ and @U+10FFFF@, but literal Unicode characters are still _encoded_ as surrogate pairs (see below).
-
-<details>
-<summary>Older versions (<em>Html Tag</em> &lt;= 1.4.4)</summary><br>
-
-_HTML Tag_ represents Unicode text in "UTF-16":https://tonsky.me/blog/unicode/#is-utf-16-still-alive encoding. This is the same encoding traditionally used by the Windows operating system, and hence by Notepad++.
-
-A single code point in a UTF-16 string can have a maximum value of 0xFFFF, or 16 consecutive 1 bits. Code points above 0xFFFF can still be represented, using two code points that, taken together, form a "surrogate pair":https://wikipedia.org/wiki/UTF-16#Code_points_from_U+010000_to_U+10FFFF.
-
-As an example:
-
-* Make sure _HTML Tag_ is at least version 1.4
-* Paste this emoji into a new buffer: 🍪 (@U+1F36A@)
-* Select the emoji and run the @Encode JS@ command; the cookie will be broken into the escape characters @\uD83C\uDF6A@
-* Select all the text, run the @Decode JS@ command, and confirm that the cookie appears again
-
-To decode any Unicode character between @U+010000@ and @U+10FFFF@, you will need to:
-
-# Find the "high" and "low" surrogate for the character. You can use an "online tool":https://www.russellcottrell.com/greek/utilities/SurrogatePairCalculator.htm, or implement an "algorithm":https://stackoverflow.com/a/8868576 in the programming language of your choice
-# Type or paste the high surrogate, followed by the low surrogate, both in your preferred "escape character format":#subtopic-2
-# Run the @Decode JS@ command after selecting the pair, or after placing the "caret":4 beside them
-
-</details>
-
-h3(#topic-2). Copy/Cut/Replace sections of (X/HT)ML?
+h3(#topic-2). _...copy/cut/replace sections of (X/HT)ML?_
 
 # Select:
 ## the entire element (tags and child elements): @Plugins > HTML Tag > Select tag and contents@, or,
@@ -167,7 +136,7 @@ _Example_
   <img width="648" alt="htmltag-replace-xml-section" src="https://raw.githubusercontent.com/wiki/rdipardo/npphtmltag/img/xml-sel.gif">
 </picture>
 
-h3(#topic-3). Copy/Cut/Replace _*folded*_ sections of (X/HT)ML?
+h3(#topic-3). _...copy/cut/replace *folded* sections of (X/HT)ML?_
 
 Exactly as above.
 
