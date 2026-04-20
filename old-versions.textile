@@ -18,7 +18,7 @@ A single code point in a UTF-16 string can have a maximum value of 0xFFFF, or 16
 As an example:
 
 * Make sure _HTML Tag_ is at least version 1.4
-* Paste this emoji into a new buffer: &#x01F36A; (@U+1F36A@)
+* Paste this emoji into a new buffer: 🍪 (@U+1F36A@)
 * Select the emoji and run the @Encode JS@ command; the cookie will be broken into the escape characters @\uD83C\uDF6A@
 * Select all the text, run the @Decode JS@ command, and confirm that the cookie appears again
 

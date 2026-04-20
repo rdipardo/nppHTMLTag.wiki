@@ -118,7 +118,7 @@ h3(#topic-utf16). _...encode *and* decode entities or Unicode characters with co
 Exactly as above; see "here":#user-content-topic-1 , "here":#user-content-topic-1-unicode, "here":#user-content-topic-1-entities-auto and "here":#user-content-topic-1-unicode-auto.
 
 bq. [!Important]
-Make sure you have _HTML Tag_ version 1.5.1 or later installed. See the "archived instructions":https://github.com/rdipardo/npphtmltag/wiki/usage-old for older plugin versions. 
+Make sure you have _HTML Tag_ version 1.5.1 or later installed. See the "archived instructions":https://github.com/rdipardo/npphtmltag/wiki/old-versions for older plugin versions.
 
 
 h3(#topic-2). _...copy/cut/replace sections of (X/HT)ML?_
